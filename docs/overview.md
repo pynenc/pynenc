@@ -26,7 +26,7 @@ Production backends are installed as separate plugins:
 | Plugin   | Package           | Components Provided                          |
 | -------- | ----------------- | -------------------------------------------- |
 | Redis    | `pynenc-redis`    | Broker, Orchestrator, State Backend, Trigger |
-| MongoDB  | `pynenc-mongodb`  | Broker, Orchestrator, State Backend, Trigger |
+| MongoDB  | `pynenc-mongo`    | Broker, Orchestrator, State Backend, Trigger |
 | RabbitMQ | `pynenc-rabbitmq` | Broker                                       |
 
 Plugins register themselves via Python entry points (`pynenc.plugins`). The `PynencBuilder` dynamically discovers plugin methods, and configuration classes support plugin-specific settings through multiple inheritance.

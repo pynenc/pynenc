@@ -687,7 +687,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **For MongoDB Users**: Install the new MongoDB plugin:
 
   ```bash
-  pip install pynenc-mongodb
+  pip install pynenc-mongo
   ```
 
 - **Code Changes**: No changes required to existing code once appropriate plugins are installed

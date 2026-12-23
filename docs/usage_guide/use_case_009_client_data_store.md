@@ -15,7 +15,7 @@ pip install pynenc-redis
 For MongoDB-based caching, install the MongoDB plugin:
 
 ```bash
-pip install pynenc-mongodb
+pip install pynenc-mongo
 ```
 
 The memory-based cache is included with the core Pynenc package.
@@ -98,7 +98,7 @@ result = process_array(large_array)
 The `.client_data_store()` method allows selecting one of the following modes:
 
 - `"redis"`: (Default; requires `.redis()` configuration and `pynenc-redis` plugin)
-- `"mongodb"`: (Requires `.mongodb()` configuration and `pynenc-mongodb` plugin)
+- `"mongodb"`: (Requires `.mongodb()` configuration and `pynenc-mongo` plugin)
 - `"memory"`: For local testing or development purposes
 - `"disabled"`: Completely disables argument caching
 

@@ -25,13 +25,20 @@ pip install pynenc
 Write tasks the way you write Python. Pynenc handles the rest:
 
 ```python
-from pynenc import Pynenc
+# tasks.py
+from pynenc.builder import PynencBuilder
 
-app = Pynenc()
+app = PynencBuilder().app_id("demo").sqlite("./pynenc.db").thread_runner().build()
 
 @app.task
 def add(x: int, y: int) -> int:
     return x + y
+```
+
+Start a runner with `pynenc runner start`, then call the task from another file:
+
+```python
+from tasks import add
 
 # Call it — get an invocation back, block for the result
 result = add(1, 2).result   # 3
@@ -64,7 +71,8 @@ Every task call becomes a tracked **invocation** through a validated state
 machine: `REGISTERED → PENDING → RUNNING → SUCCESS / FAILED`. Tasks that
 block on a dependency transition through `PAUSED → RUNNING` without holding
 a runner thread. Status, ownership, results, and exceptions are all
-persisted — no silent drops, no double execution.
+persisted. A task can run again after its runner dies, so make side effects
+safe to repeat.
 
 {doc}`usage_guide/invocation_status`
 ::::
@@ -151,7 +159,7 @@ separate installable packages — swap them without touching application code:
 | Plugin       | Install                       | Provides                  |
 | ------------ | ----------------------------- | ------------------------- |
 | **Redis**    | `pip install pynenc-redis`    | All components on Redis   |
-| **MongoDB**  | `pip install pynenc-mongodb`  | All components on MongoDB |
+| **MongoDB**  | `pip install pynenc-mongo`    | All components on MongoDB |
 | **RabbitMQ** | `pip install pynenc-rabbitmq` | Broker on RabbitMQ        |
 
 `PynencBuilder` makes mixing plugins explicit and readable:
@@ -346,7 +354,7 @@ apidocs/index.rst
 :caption: Backend Plugins
 
 Redis <https://pynenc-redis.readthedocs.io/>
-MongoDB <https://pynenc-mongodb.readthedocs.io/>
+MongoDB <https://pynenc-mongo.readthedocs.io/>
 RabbitMQ <https://pynenc-rabbitmq.readthedocs.io/>
 reference/plugins
 ```
