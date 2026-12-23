@@ -20,9 +20,10 @@ This installs the core package with the built-in Memory and SQLite backends.
 Create a file named `tasks.py`:
 
 ```python
-from pynenc import Pynenc
+from pynenc.builder import PynencBuilder
 
-app = Pynenc()
+# One SQLite file, shared by the runner and the caller
+app = PynencBuilder().app_id("demo").sqlite("./pynenc.db").thread_runner().build()
 
 @app.task
 def add(x: int, y: int) -> int:
@@ -62,7 +63,7 @@ For actual distributed execution, start a runner in one terminal:
 pynenc runner start
 ```
 
-The CLI auto-discovers the app when the current directory contains exactly one importable Python file with a `Pynenc()` instance. In this tutorial that is `tasks.py`. If a project has more than one app, or if you run the command from another directory, pass it explicitly:
+The CLI auto-discovers the app when the current directory contains exactly one importable Python file with a Pynenc app. In this tutorial that is `tasks.py`. If a project has more than one app, or if you run the command from another directory, pass it explicitly:
 
 ```bash
 pynenc --app tasks.app runner start

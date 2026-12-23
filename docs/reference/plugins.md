@@ -4,11 +4,11 @@ Pynenc uses a plugin architecture for production backends. Each plugin lives in 
 
 ## Official Plugins
 
-| Plugin   | Package           | Documentation                                                       | Repository                                                                     |
-| -------- | ----------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Redis    | `pynenc-redis`    | [docs.pynenc.org/redis](https://pynenc-redis.readthedocs.io/)       | [github.com/pynenc/pynenc-redis](https://github.com/pynenc/pynenc-redis)       |
-| MongoDB  | `pynenc-mongodb`  | [docs.pynenc.org/mongodb](https://pynenc-mongodb.readthedocs.io/)   | [github.com/pynenc/pynenc-mongodb](https://github.com/pynenc/pynenc-mongodb)   |
-| RabbitMQ | `pynenc-rabbitmq` | [docs.pynenc.org/rabbitmq](https://pynenc-rabbitmq.readthedocs.io/) | [github.com/pynenc/pynenc-rabbitmq](https://github.com/pynenc/pynenc-rabbitmq) |
+| Plugin   | Package           | Documentation                                                             | Repository                                                                     |
+| -------- | ----------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Redis    | `pynenc-redis`    | [pynenc-redis.readthedocs.io](https://pynenc-redis.readthedocs.io/)       | [github.com/pynenc/pynenc_redis](https://github.com/pynenc/pynenc_redis)       |
+| MongoDB  | `pynenc-mongo`    | [pynenc-mongo.readthedocs.io](https://pynenc-mongo.readthedocs.io/)       | [github.com/pynenc/pynenc_mongo](https://github.com/pynenc/pynenc_mongo)       |
+| RabbitMQ | `pynenc-rabbitmq` | [pynenc-rabbitmq.readthedocs.io](https://pynenc-rabbitmq.readthedocs.io/) | [github.com/pynenc/pynenc_rabbitmq](https://github.com/pynenc/pynenc_rabbitmq) |
 
 ## How It Works
 

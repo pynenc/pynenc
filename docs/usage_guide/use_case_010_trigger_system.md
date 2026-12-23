@@ -38,7 +38,7 @@ Distributed trigger backends require their respective plugins:
   - Configure with: `trigger_cls = "RedisTrigger"`
   - Requires Redis server
 
-- **MongoDB Backend**: `pip install pynenc-mongodb`
+- **MongoDB Backend**: `pip install pynenc-mongo`
 
   - Configure with: `trigger_cls = "MongoTrigger"`
   - Requires MongoDB server
@@ -604,7 +604,7 @@ fields on `ConfigTrigger`.
 **Plugin-Based Distributed Backends**:
 
 - **Redis-based** (`RedisTrigger`): Requires `pynenc-redis` plugin
-- **MongoDB-based** (`MongoTrigger`): Requires `pynenc-mongodb` plugin
+- **MongoDB-based** (`MongoTrigger`): Requires `pynenc-mongo` plugin
 - **RabbitMQ-based** (`RabbitMQTrigger`): Requires `pynenc-rabbitmq` plugin
 
 ### Comprehensive Context Access

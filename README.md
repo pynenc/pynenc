@@ -59,7 +59,7 @@ See the [Changelog](https://docs.pynenc.org/changelog.html) for the complete lis
   - **Memory Backend**: Built-in development/testing mode for local execution (single-host only)
   - **SQLite Backend**: Built-in backend for testing on a single host (compatible with any runner sharing the same database file)
   - **Redis Plugin** (`pynenc-redis`): Production-ready distributed task management
-  - **MongoDB Plugin** (`pynenc-mongodb`): Document-based storage with full feature support
+  - **MongoDB Plugin** (`pynenc-mongo`): Document-based storage with full feature support
   - **RabbitMQ Plugin** (`pynenc-rabbitmq`): Message queue-based broker for distributed task orchestration
 
   The plugin system allows easy extension with additional databases, message queues, and services, enabling customization for different operational needs and environments.
@@ -182,7 +182,7 @@ pip install pynenc-redis
 **MongoDB Backend**:
 
 ```bash
-pip install pynenc-mongodb
+pip install pynenc-mongo
 ```
 
 **RabbitMQ Backend**:
@@ -210,7 +210,7 @@ pip install pynenc pynenc-redis pynenc[monitor]
 For a MongoDB-based setup:
 
 ```bash
-pip install pynenc pynenc-mongodb
+pip install pynenc pynenc-mongo
 ```
 
 For a RabbitMQ-based setup:
@@ -236,9 +236,10 @@ To get started with Pynenc, here's a simple example that demonstrates the creati
 1. **Define a Task**: Create a file named `tasks.py` and define a simple addition task:
 
    ```python
-   from pynenc import Pynenc
+   from pynenc.builder import PynencBuilder
 
-   app = Pynenc()
+   # One SQLite file, shared by the runner and the caller
+   app = PynencBuilder().app_id("demo").sqlite("./pynenc.db").thread_runner().build()
 
    @app.task
    def add(x: int, y: int) -> int:
@@ -261,7 +262,7 @@ To get started with Pynenc, here's a simple example that demonstrates the creati
      pynenc runner start
      ```
 
-   The CLI auto-discovers the app when the current directory contains exactly one importable file with a `Pynenc()` instance. If your project has multiple apps, select one explicitly:
+   The CLI auto-discovers the app when the current directory contains exactly one importable file with a Pynenc app. If your project has multiple apps, select one explicitly:
 
    ```bash
    pynenc --app tasks.app runner start
@@ -272,14 +273,17 @@ To get started with Pynenc, here's a simple example that demonstrates the creati
    - **Synchronously:**
      For test or local demonstration, to try synchronous execution, you can set the environment variable `PYNENC__DEV_MODE_FORCE_SYNC_TASKS=True` to force tasks to run in the same thread.
 
-3. **Execute the Task:**
+3. **Execute the Task:** from another file, for example `call.py` (tasks cannot be
+   defined in the script you run):
 
    ```python
-    # Standard task (returns invocation)
-    result = add(1, 2).result  # 3
+   from tasks import add, direct_add
 
-    # Direct task (returns result directly)
-    direct_result = direct_add(1, 2)  # 3
+   # Standard task (returns invocation)
+   print(add(1, 2).result)  # 3
+
+   # Direct task (returns result directly)
+   print(direct_add(1, 2))  # 3
    ```
 
 ![Running a local task in memory with ThreadRunner](https://github.com/user-attachments/assets/c4ae1c20-1c91-4848-a1bd-1445a4d40174)
@@ -413,7 +417,7 @@ pip install pynenc[monitor]
 
 - **Python 3.12+**
 - **Core package**: No external infrastructure needed — includes memory and SQLite backends for development and testing
-- **Production**: Install a backend plugin (`pynenc-redis`, `pynenc-mongodb`, or `pynenc-rabbitmq`) and ensure the corresponding service is running
+- **Production**: Install a backend plugin (`pynenc-redis`, `pynenc-mongo`, or `pynenc-rabbitmq`) and ensure the corresponding service is running
 
 The plugin architecture lets you swap backends without changing application code.
 
