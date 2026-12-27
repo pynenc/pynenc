@@ -126,4 +126,4 @@ result = process_data(large_bytes, disable_cache_args=["data"])
 - **Smart Detection**: Avoids redundant serialization of identical objects.
 - **LRU Cache**: Maintains recently used items within configured limits.
 
-For more details on configuration options, refer to the [Configuration documentation](../configuration/index).
+For more details on configuration options, refer to the [Configuration documentation](../configuration/index.md).

@@ -41,7 +41,7 @@ Pynenc documentation uses:
 
 Write docstrings in Markdown using MyST syntax. See:
 
-- [MyST syntax cheat sheet](https://jupyterbook.org/en/stable/reference/cheatsheet.html)
+- [MyST syntax cheat sheet](https://jupyterbook.org/v1/reference/cheatsheet.html)
 - [Roles and Directives](https://myst-parser.readthedocs.io/en/latest/syntax/roles-and-directives.html)
 - [MyST documentation](https://mystmd.org/guide/directives)
 
