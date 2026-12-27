@@ -1,0 +1,19 @@
+# Link checker configuration (https://lychee.cli.rs), used by CI.
+exclude_path = ["(^|/)\\.venv/", "docs/_build/", "docs/apidocs/"]
+
+# Endpoints that exist only at runtime, and templates.
+exclude_loopback = true
+exclude = [
+  '^https?://(localhost|127\.0\.0\.1|0\.0\.0\.0)',
+  '^https?://example\.(com|org)',
+  '^(amqp|redis|mongodb|postgres|postgresql)://',
+  'YOUR_USERNAME',
+  '\$\{?[A-Z_]+',
+]
+
+# Rate limits and slow sites must not fail CI; dead links must.
+max_retries = 3
+retry_wait_time = 2
+timeout = 20
+accept = ["200..=299", "403", "429"]
+accept_timeouts = true

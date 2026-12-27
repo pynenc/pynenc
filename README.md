@@ -24,7 +24,7 @@
     <a href="https://github.com/pynenc/pynenc/blob/main/LICENSE">
         <img src="https://img.shields.io/github/license/pynenc/pynenc" alt="GitHub license">
     </a>
-    <a href="https://github.com/pynenc/pynenc/stargazers">
+    <a href="https://github.com/pynenc/pynenc">
         <img src="https://img.shields.io/github/stars/pynenc/pynenc?style=social" alt="GitHub Repo stars">
     </a>
     <a href="https://github.com/pynenc/pynenc/network/members">
@@ -50,7 +50,7 @@ Pynenc is a Python task orchestration framework for distributed workers. It give
 - **Fair queue selection**: runners support ordered, round-robin, and random queue selection without starving lower-traffic queues
 - **Backend parity**: memory, SQLite, MongoDB, Redis, and RabbitMQ brokers share the same routing and retrieval contract
 
-See the [Changelog](https://docs.pynenc.org/changelog.html) for the complete list of changes.
+See the [Changelog](https://docs.pynenc.org/en/latest/changelog.html) for the complete list of changes.
 
 ## Key Features
 
@@ -157,7 +157,7 @@ See the [Changelog](https://docs.pynenc.org/changelog.html) for the complete lis
   result = analyze(my_data)  # returns the value directly — no Invocation
   ```
 
-  See the [direct_task_demo](https://github.com/pynenc/samples/tree/main/direct_task_demo) sample and the [usage guide](https://docs.pynenc.org/usage_guide/use_case_008_direct_task.html) for the migration pattern in detail.
+  See the [direct_task_demo](https://github.com/pynenc/samples/tree/main/direct_task_demo) sample and the [usage guide](https://docs.pynenc.org/en/latest/usage_guide/use_case_008_direct_task.html) for the migration pattern in detail.
 
 ## Installation
 
@@ -351,7 +351,7 @@ Argument providers and custom filters must be module-level named functions so
 trigger backends can serialize their reference. Avoid lambdas in trigger
 definitions.
 
-For a complete guide, see the [Trigger System documentation](https://docs.pynenc.org/usage_guide/use_case_010_trigger_system.html) and the [`trigger_demo`](https://github.com/pynenc/samples/tree/main/trigger_demo) sample.
+For a complete guide, see the [Trigger System documentation](https://docs.pynenc.org/en/latest/usage_guide/use_case_010_trigger_system.html) and the [`trigger_demo`](https://github.com/pynenc/samples/tree/main/trigger_demo) sample.
 
 ## Monitoring with Pynmon
 

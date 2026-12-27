@@ -3,11 +3,7 @@ name: Pre-commit
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "docs/**"
   pull_request:
-    paths-ignore:
-      - "docs/**"
 
 jobs:
   pre-commit:

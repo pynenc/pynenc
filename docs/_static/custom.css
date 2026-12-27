@@ -123,17 +123,6 @@
   }
 }
 
-/* ── Scroll-triggered fade-in for content sections ── */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.scroll-reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* ── Fun bounce for grid cards on appear ── */
 .sd-card {
   transition: border-color 0.18s ease, box-shadow 0.18s ease,
@@ -241,7 +230,6 @@ div[class*="highlight"] {
   .pynenc-float,
   .pynenc-peek,
   .pynenc-spin-accent,
-  .scroll-reveal,
   .sd-card {
     animation: none !important;
     transition: none !important;
