@@ -106,28 +106,6 @@
     });
   }
 
-  /* ── Scroll-reveal for grid items and cards ── */
-  function setupScrollReveal() {
-    const items = document.querySelectorAll(".sd-card, .sd-grid-item");
-    if (!items.length) return;
-
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    items.forEach(function (el) {
-      el.classList.add("scroll-reveal");
-      observer.observe(el);
-    });
-  }
-
   /* ── Hero logo click easter-egg: pop animation ── */
   function setupHeroClick() {
     const hero = document.querySelector(".hero-logo");
@@ -166,7 +144,6 @@
 
   function init() {
     setupH2Accents();
-    setupScrollReveal();
     setupHeroClick();
     setupDividerLogos();
   }

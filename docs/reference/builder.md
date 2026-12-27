@@ -65,8 +65,8 @@ Configure `MultiThreadRunner` with process and thread pools.
 
 | Parameter               | Default | Description                                  |
 | ----------------------- | ------- | -------------------------------------------- |
-| `min_threads`           | `1`     | Threads per child process                    |
-| `max_threads`           | `1`     | Threads per child process                    |
+| `min_threads`           | `1`     | Fewest threads kept in each child process    |
+| `max_threads`           | `1`     | Most threads allowed in each child process   |
 | `enforce_max_processes` | `False` | If `True`, always maintain maximum processes |
 
 ```python
@@ -182,12 +182,44 @@ builder.max_pending_seconds(10.0)
 
 ### Logging and Display
 
+#### `logging(level: str | None = None, *, stream: str | None = None, colors: bool | None = None, fmt: str | None = None) -> PynencBuilder`
+
+Set all logging options in one call. An option left at `None` keeps its value.
+
+```python
+builder.logging("info", stream="stdout", fmt="json")
+```
+
 #### `logging_level(level: str) -> PynencBuilder`
 
 Set the logging level. Accepts `"debug"`, `"info"`, `"warning"`, `"error"`, `"critical"`.
 
 ```python
 builder.logging_level("debug")
+```
+
+#### `logging_stream(stream: str) -> PynencBuilder`
+
+Write the logs to `"stdout"` or `"stderr"`. Use `"stdout"` in containers whose platform reads every line of `stderr` as an error.
+
+```python
+builder.logging_stream("stdout")
+```
+
+#### `logging_colors(use_colors: bool | None = None) -> PynencBuilder`
+
+`True` always colours the logs, `False` never does, and `None` colours them only in a terminal.
+
+```python
+builder.logging_colors(False)
+```
+
+#### `logging_format(fmt: str) -> PynencBuilder`
+
+`"text"` writes lines to read, and `"json"` writes one JSON object per line for a log collector.
+
+```python
+builder.logging_format("json")
 ```
 
 #### `dev_mode(force_sync_tasks: bool = True) -> PynencBuilder`

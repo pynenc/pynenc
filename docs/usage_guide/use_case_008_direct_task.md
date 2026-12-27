@@ -202,5 +202,5 @@ report = await async_generate_report("Q1-2025")
 ## Further Reading
 
 - Sample: [direct_task_demo](https://github.com/pynenc/samples/tree/main/direct_task_demo) — `tasks_original.py` vs `tasks.py` and three runnable scripts
-- Article: [Distribute your Python app without rewriting it](https://pynenc.org/2026/04/24/distribute-python-app-without-rewriting-it.html)
+- Article: [Distribute your Python app without rewriting it](https://pynenc.org/2026-04-24-distribute-python-app-without-rewriting-it/)
 - Related: {doc}`./use_case_005_sync_unit_testing` for the dev-mode toggle in tests
