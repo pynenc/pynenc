@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-29
+
+### Fixed
+
+- **Package name of the MongoDB plugin.** The error for a missing builder method
+  and the error page of Pynmon said to install `pynenc-mongodb`. The package is
+  `pynenc-mongo`.
+- **Shared plugin tests with new versions of jsonpickle.** The shared test of a
+  stored result (`pynenc_tests`) stored plain text instead of serialized data,
+  and failed with jsonpickle 5. Only plugin test suites are affected.
+
+### Changed
+
+- **Documentation.** The quickstarts in the README and the docs run as written,
+  the builder page lists the real methods, and dead links are fixed.
+- **New logo** in the README, the docs, and Pynmon.
+
 ## [0.4.0] - 2026-08-31
 
 ### Added
