@@ -233,7 +233,8 @@ def test_set_and_get_result(app_instance: "Pynenc") -> None:
     invocation_id = InvocationId("inv-abc")
     result = "some result"
 
-    backend._set_result(invocation_id, result)
+    # get_result reads what the serializer wrote, never plain text
+    backend._set_result(invocation_id, app_instance.client_data_store.serialize(result))
     fetched = backend.get_result(invocation_id)
     assert fetched == result
 
