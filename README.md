@@ -42,7 +42,11 @@
 
 Pynenc is a Python task orchestration framework for distributed workers. It gives each task invocation a tracked lifecycle, lets the orchestrator enforce concurrency and retry rules, and keeps enough state to inspect what happened after the fact.
 
-## 🆕 What's New in v0.4.0
+## 🆕 What's New in v0.4.1
+
+- **Fixes**: error messages name the right MongoDB package (`pynenc-mongo`), and the quickstarts run as written
+
+From 0.4.0:
 
 - **Named queues**: route tasks to portable logical queues and choose which queues each runner consumes
 - **Broker priorities**: assign finite priorities from `-100.0` through `100.0`, with `0.0` as the concrete default
