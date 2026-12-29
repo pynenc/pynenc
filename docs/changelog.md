@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.2] - 2026-12-29
+
+### Fixed
+
+- **SQLite with runners that use processes, on Linux.** `MultiThreadRunner` and
+  `ProcessRunner` start workers by forking. A worker started while another thread
+  of the runner was using SQLite could wait for ever for a lock that nobody held
+  ("database is locked"), or damage the database file ("disk I/O error",
+  "database disk image is malformed"). The start of a worker now waits until
+  the other threads have closed their connections.
+- **Runners stop in order after SIGTERM or Ctrl-C.** They did the whole stop
+  inside the signal handler. If the signal came during a database write, the
+  runner waited for workers that waited for the lock of that same write, killed
+  them after 10 seconds, and their runs were not handed back at once. The signal
+  now only asks the main loop to stop.
+- **SQLite connections are closed at the end of each operation**, and listings no
+  longer keep one open while the caller goes through them.
+
 ## [0.4.1] - 2026-12-29
 
 ### Fixed

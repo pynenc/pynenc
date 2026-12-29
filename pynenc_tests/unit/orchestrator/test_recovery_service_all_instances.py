@@ -407,7 +407,7 @@ def test_running_recovery_with_mixed_dead_and_alive_runners(
 ) -> None:
     """Test recovery only affects invocations from dead runners, not alive ones."""
     original_timeout = app_instance.conf.runner_considered_dead_after_minutes
-    app_instance.conf.runner_considered_dead_after_minutes = 0.001
+    app_instance.conf.runner_considered_dead_after_minutes = 0.005  # 0.3 s
 
     try:
         runner_alive = create_runner_context("runner-alive")
@@ -438,7 +438,7 @@ def test_running_recovery_with_mixed_dead_and_alive_runners(
         )
 
         # Wait for runner_dead to become inactive
-        sleep(0.1)
+        sleep(0.35)
 
         # Only invocations from dead runners should be listed for recovery
         app_instance.orchestrator.register_runner_heartbeats([runner_alive.runner_id])

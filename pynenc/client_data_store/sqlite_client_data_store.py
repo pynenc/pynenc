@@ -11,12 +11,12 @@ Key components:
     Designed for testing purposes only. Not recommended for production.
 """
 
-import sqlite3
 from functools import cached_property
 from typing import TYPE_CHECKING
 
 from pynenc.client_data_store.base_client_data_store import BaseClientDataStore
 from pynenc.conf.config_client_data_store import ConfigClientDataStoreSQLite
+from pynenc.util.sqlite_utils import create_sqlite_connection as sqlite_conn
 from pynenc.util.sqlite_utils import (
     TableNames,
     delete_tables_with_prefix,
@@ -54,7 +54,7 @@ class SQLiteClientDataStore(BaseClientDataStore):
 
     def _init_tables(self) -> None:
         """Create the client_data table if it doesn't exist."""
-        with sqlite3.connect(self.sqlite_db_path) as conn:
+        with sqlite_conn(self.sqlite_db_path) as conn:
             conn.execute(f"""
                 CREATE TABLE IF NOT EXISTS {self.tables.STORE} (
                     data_key TEXT PRIMARY KEY,
@@ -78,7 +78,7 @@ class SQLiteClientDataStore(BaseClientDataStore):
 
     def _store(self, key: str, value: str) -> None:
         """Store a key-value pair in SQLite."""
-        with sqlite3.connect(self.sqlite_db_path) as conn:
+        with sqlite_conn(self.sqlite_db_path) as conn:
             conn.execute(
                 f"INSERT OR REPLACE INTO {self.tables.STORE} "
                 f"(data_key, data_value) VALUES (?, ?)",
@@ -94,7 +94,7 @@ class SQLiteClientDataStore(BaseClientDataStore):
         :return: The stored serialized string
         :raises KeyError: If key not found
         """
-        with sqlite3.connect(self.sqlite_db_path) as conn:
+        with sqlite_conn(self.sqlite_db_path) as conn:
             cursor = conn.execute(
                 f"SELECT data_value FROM {self.tables.STORE} WHERE data_key = ?",
                 (key,),

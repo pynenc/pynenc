@@ -520,8 +520,8 @@ class SQLiteStateBackend(BaseStateBackend[Params, Result]):
             )
             cursor_rows = cursor.fetchall()
             cursor.close()
-            for row in cursor_rows:
-                yield TaskId.from_key(row[0])
+        for row in cursor_rows:
+            yield TaskId.from_key(row[0])
 
     def get_all_workflow_runs(self) -> Iterator["WorkflowIdentity"]:
         """Retrieve all stored workflows."""
@@ -544,14 +544,12 @@ class SQLiteStateBackend(BaseStateBackend[Params, Result]):
             )
             cursor_rows = cursor.fetchall()
             cursor.close()
-            for wf_id, wf_type_key, parent_wf_id in cursor_rows:
-                yield WorkflowIdentity(
-                    workflow_id=InvocationId(wf_id),
-                    workflow_type=TaskId.from_key(wf_type_key),
-                    parent_workflow_id=InvocationId(parent_wf_id)
-                    if parent_wf_id
-                    else None,
-                )
+        for wf_id, wf_type_key, parent_wf_id in cursor_rows:
+            yield WorkflowIdentity(
+                workflow_id=InvocationId(wf_id),
+                workflow_type=TaskId.from_key(wf_type_key),
+                parent_workflow_id=InvocationId(parent_wf_id) if parent_wf_id else None,
+            )
 
     def store_workflow_sub_invocation(
         self, parent_workflow_id: str, sub_invocation_id: str
@@ -581,8 +579,8 @@ class SQLiteStateBackend(BaseStateBackend[Params, Result]):
             )
             cursor_rows = cursor.fetchall()
             cursor.close()
-            for (sub_invocation_id,) in cursor_rows:
-                yield InvocationId(sub_invocation_id)
+        for (sub_invocation_id,) in cursor_rows:
+            yield InvocationId(sub_invocation_id)
 
     def iter_invocations_in_timerange(
         self,

@@ -62,18 +62,17 @@ def thread_runner_process_main(
     runner._on_start()
     app.logger.info(f"ThreadRunner process worker:{child_runner_id} started")
 
+    stop_signals: list[int] = []
+
     def _handle_signal(signum: int, frame: Any) -> None:
-        # A second SIGTERM can arrive while shutdown diagnostics are collecting
-        # process information. Ignore repeated signals so logging cannot be
-        # re-entered from inside imports or stdlib helpers.
-        _signal.signal(_signal.SIGTERM, _signal.SIG_IGN)
-        runner._log_shutdown(signum)
-        raise KeyboardInterrupt  # trigger _on_stop via finally block
+        # Only note it: this may interrupt a database write or a log call, and
+        # stopping from here could wait for a lock that this very thread holds.
+        stop_signals.append(signum)
 
     _signal.signal(_signal.SIGTERM, _handle_signal)
 
     try:
-        while True:
+        while not stop_signals:
             # Clean up finished threads.
             runner.threads = {
                 k: v for k, v in runner.threads.items() if v.thread.is_alive()
@@ -95,6 +94,8 @@ def thread_runner_process_main(
         # Ignore further signals during cleanup so a second SIGTERM from the
         # parent's _terminate_all_processes cannot interrupt _kill_and_reroute.
         _signal.signal(_signal.SIGTERM, _signal.SIG_IGN)
+        if stop_signals:
+            runner._log_shutdown(stop_signals[0])
         runner._on_stop()
 
 

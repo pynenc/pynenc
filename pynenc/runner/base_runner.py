@@ -57,6 +57,7 @@ class BaseRunner(ABC):
         # Initialize instance attributes first, before making runner accessible
         self.running = False
         self._shutdown_signum: int | None = None
+        self._stop_signal: int | None = None  # received, and not yet acted on
         self._runner_cache = runner_cache
         self._runner_context = runner_context or RunnerContext(self.__class__.__name__)
         # Signalled when on_stop() completes so callers can wait for the run() loop to fully exit
@@ -156,15 +157,17 @@ class BaseRunner(ABC):
         validate_atomic_service_config(self.app.conf, self.conf)
         validate_runner_broker_queues(self.app.broker.conf, self.conf)
         if threading.current_thread() is threading.main_thread():
-            signal.signal(signal.SIGINT, self.stop_runner_loop)
-            signal.signal(signal.SIGTERM, self.stop_runner_loop)
+            self._stop_signal = None
+            signal.signal(signal.SIGINT, self._note_stop_signal)
+            signal.signal(signal.SIGTERM, self._note_stop_signal)
         else:
             warnings.warn(
                 "Running in a secondary thread. Signal handling will be skipped.",
                 stacklevel=2,
             )
         self.init_trigger_tasks_modules()
-        self.running = True
+        # A signal may already have arrived: then start, and stop in an orderly way
+        self.running = self._stop_signal is None
         self._run_stopped.clear()  # run() is starting; mark as not-yet-stopped
         self._on_start()
 
@@ -279,11 +282,23 @@ class BaseRunner(ABC):
             self.app.logger, self.__class__.__name__, self.runner_id, signum
         )
 
+    def _note_stop_signal(self, signum: int, frame: "FrameType | None") -> None:
+        """
+        Signal handler: ask the main loop to stop, and do nothing else.
+
+        A signal interrupts the main thread anywhere, also in the middle of a
+        database write. Stopping from here would wait for workers that wait for
+        the lock of that same write. ``run`` stops once the write is done.
+        """
+        del frame
+        self._stop_signal = signum
+        self.running = False
+
     def stop_runner_loop(
         self, signum: int | None = None, frame: "FrameType | None" = None
     ) -> None:
         """
-        Stops the runner loop, typically in response to a signal.
+        Stops the runner loop, on request or after a signal.
 
         Logs shutdown diagnostics (including system env, running workers, and
         invocation state) before stopping. Critical for debugging OOM events.
@@ -483,6 +498,9 @@ class BaseRunner(ABC):
             self.app.logger.exception(f"Exception in runner:{self.runner_id} loop: {e}")
             raise e
         finally:
+            if self._stop_signal is not None:
+                signum, self._stop_signal = self._stop_signal, None
+                self.stop_runner_loop(signum)
             self.on_stop()
             context.clear_current_runner(self.app.app_id)
 
