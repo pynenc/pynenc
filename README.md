@@ -42,7 +42,11 @@
 
 Pynenc is a Python task orchestration framework for distributed workers. It gives each task invocation a tracked lifecycle, lets the orchestrator enforce concurrency and retry rules, and keeps enough state to inspect what happened after the fact.
 
-## 🆕 What's New in v0.4.1
+## 🆕 What's New in v0.4.2
+
+- **SQLite fix**: on Linux, a worker process started while the runner was using SQLite could get stuck or damage the database file
+
+From 0.4.1:
 
 - **Fixes**: error messages name the right MongoDB package (`pynenc-mongo`), and the quickstarts run as written
 

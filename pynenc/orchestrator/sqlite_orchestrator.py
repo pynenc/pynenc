@@ -149,8 +149,8 @@ class SQLiteBlockingControl(BaseBlockingControl):
             cursor = conn.execute(query, tuple(params))
             cursor_rows = cursor.fetchall()
             cursor.close()
-            for (waited_id,) in cursor_rows:
-                yield waited_id
+        for (waited_id,) in cursor_rows:
+            yield waited_id
 
 
 class SQLiteOrchestrator(BaseOrchestrator):
@@ -398,8 +398,8 @@ class SQLiteOrchestrator(BaseOrchestrator):
             cursor = conn.execute(sql, tuple(params))
             cursor_rows = cursor.fetchall()
             cursor.close()
-            for (invocation_id,) in cursor_rows:
-                yield InvocationId(invocation_id)
+        for (invocation_id,) in cursor_rows:
+            yield InvocationId(invocation_id)
 
     def get_task_invocation_ids(self, task_id: "TaskId") -> Iterator["InvocationId"]:
         """Retrieves all invocation ids for a given task id."""
@@ -410,8 +410,8 @@ class SQLiteOrchestrator(BaseOrchestrator):
             )
             cursor_rows = cursor.fetchall()
             cursor.close()
-            for (invocation_id,) in cursor_rows:
-                yield InvocationId(invocation_id)
+        for (invocation_id,) in cursor_rows:
+            yield InvocationId(invocation_id)
 
     def get_invocation_ids_paginated(
         self,
@@ -498,8 +498,8 @@ class SQLiteOrchestrator(BaseOrchestrator):
             )
             cursor_rows = cursor.fetchall()
             cursor.close()
-            for (invocation_id,) in cursor_rows:
-                yield InvocationId(invocation_id)
+        for (invocation_id,) in cursor_rows:
+            yield InvocationId(invocation_id)
 
     def _atomic_status_transition(
         self,
@@ -1080,8 +1080,8 @@ class SQLiteOrchestrator(BaseOrchestrator):
             cursor_rows = cursor.fetchall()
             cursor.close()
 
-            for (invocation_id,) in cursor_rows:
-                yield InvocationId(invocation_id)
+        for (invocation_id,) in cursor_rows:
+            yield InvocationId(invocation_id)
 
     def _get_running_invocations_for_recovery(
         self, timeout_seconds: float
@@ -1107,8 +1107,8 @@ class SQLiteOrchestrator(BaseOrchestrator):
             cursor_rows = cursor.fetchall()
             cursor.close()
 
-            for (invocation_id,) in cursor_rows:
-                yield InvocationId(invocation_id)
+        for (invocation_id,) in cursor_rows:
+            yield InvocationId(invocation_id)
 
     def purge(self) -> None:
         """

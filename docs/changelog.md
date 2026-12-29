@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.2] - 2026-12-29
+
+### Fixed
+
+- **SQLite with runners that use processes, on Linux.** `MultiThreadRunner` and
+  `ProcessRunner` start workers by forking. A worker started while another thread
+  of the runner was using SQLite could wait for ever for a lock that nobody held
+  ("database is locked"), or damage the database file ("disk I/O error",
+  "database disk image is malformed"). The start of a worker now waits until
+  the other threads have closed their connections.
+- **SQLite connections are closed at the end of each operation**, and listings no
+  longer keep one open while the caller goes through them.
+
 ## [0.4.1] - 2026-12-29
 
 ### Fixed

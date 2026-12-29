@@ -25,6 +25,8 @@ if TYPE_CHECKING:
 def pytest_generate_tests(metafunc: "Metafunc") -> None:
     subclasses = get_all_subclasses(ConfigPynencBase)  # type: ignore # mypy issue #4717
     if "config_cls" in metafunc.fixturenames:
+        # In a fixed order: parallel test workers must collect the same list
+        subclasses.sort(key=lambda cls: (cls.__module__, cls.__qualname__))
         metafunc.parametrize("config_cls", subclasses, indirect=True)
 
 
