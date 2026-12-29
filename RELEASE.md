@@ -28,10 +28,11 @@ Development releases are intended for testing and will have version numbers like
 
 To create a production release to PyPI:
 
-1. Update the version in `pyproject.toml` following [Semantic Versioning](https://semver.org/) principles
-2. Update the CHANGELOG.md with details about the new release
-3. Merge these changes into the `main` branch
-4. GitHub Actions will automatically:
+1. Update the version in `pyproject.toml` following [Semantic Versioning](https://semver.org/) principles, then run `uv lock`
+2. Update `docs/changelog.md` with details about the new release
+3. Name the new version in the title of the README's "What's New" section (a test checks it)
+4. Merge these changes into the `main` branch
+5. GitHub Actions will automatically:
    - Detect the version change
    - Create a git tag matching the new version
    - Build the package
@@ -52,13 +53,14 @@ Before creating a production release:
 
 1. Ensure all tests are passing
 2. Update documentation if necessary
-3. Update the version in `pyproject.toml`
-4. Update CHANGELOG.md with:
+3. Update the version in `pyproject.toml` and run `uv lock`
+4. Update `docs/changelog.md` with:
    - New version number and release date
    - Summary of changes
    - List of new features, bug fixes, and breaking changes
-5. Create a pull request with these changes
-6. After review, merge the pull request into `main`
+5. Update the version in the README's "What's New" section
+6. Create a pull request with these changes
+7. After review, merge the pull request into `main`
 
 ## Troubleshooting
 
