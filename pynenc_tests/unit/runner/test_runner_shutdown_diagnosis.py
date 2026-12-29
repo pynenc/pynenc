@@ -7,7 +7,7 @@ import signal
 import threading
 import time
 from logging import Logger
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 
@@ -175,3 +175,36 @@ def test_stop_runner_loop_survives_broken_log_shutdown() -> None:
         assert "Failed to collect shutdown diagnostics" in buf.getvalue()
     finally:
         app.runner._log_shutdown = original_log_shutdown
+
+
+def test_signal_during_an_iteration_stops_the_runner_only_after_it() -> None:
+    """
+    Stopping inside the signal handler can wait for ever.
+
+    The signal may arrive in the middle of a database write, and the workers that
+    the runner waits for need the lock of that write to hand back their runs.
+    """
+    order: list[str] = []
+    runner = app.runner
+
+    def iteration() -> None:
+        order.append("write starts")
+        runner._note_stop_signal(signal.SIGTERM, None)  # as the system would call it
+        order.append("write ends")
+
+    with (
+        patch.object(runner, "runner_loop_iteration", side_effect=iteration),
+        patch.object(
+            runner,
+            "_on_stop_runner_loop",
+            side_effect=lambda: order.append("workers are stopped"),
+        ),
+        patch.object(runner, "_on_stop", side_effect=lambda: order.append("stopped")),
+        capture_logs(app.logger) as buf,
+    ):
+        thread = threading.Thread(target=runner.run, daemon=True)
+        thread.start()
+        thread.join(timeout=5)
+
+    assert order == ["write starts", "write ends", "workers are stopped", "stopped"]
+    assert "sigterm" in buf.getvalue()

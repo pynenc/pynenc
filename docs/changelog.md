@@ -14,6 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   ("database is locked"), or damage the database file ("disk I/O error",
   "database disk image is malformed"). The start of a worker now waits until
   the other threads have closed their connections.
+- **Runners stop in order after SIGTERM or Ctrl-C.** They did the whole stop
+  inside the signal handler. If the signal came during a database write, the
+  runner waited for workers that waited for the lock of that same write, killed
+  them after 10 seconds, and their runs were not handed back at once. The signal
+  now only asks the main loop to stop.
 - **SQLite connections are closed at the end of each operation**, and listings no
   longer keep one open while the caller goes through them.
 

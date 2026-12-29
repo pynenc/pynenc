@@ -45,6 +45,7 @@ Pynenc is a Python task orchestration framework for distributed workers. It give
 ## 🆕 What's New in v0.4.2
 
 - **SQLite fix**: on Linux, a worker process started while the runner was using SQLite could get stuck or damage the database file
+- **Orderly stop**: after SIGTERM, a runner finishes its database write before it stops its workers, so their runs are handed back
 
 From 0.4.1:
 

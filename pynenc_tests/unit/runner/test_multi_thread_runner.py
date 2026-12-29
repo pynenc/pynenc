@@ -1,5 +1,7 @@
+import signal
 import time
 from multiprocessing import Process
+from typing import Any
 from unittest.mock import Mock, patch
 
 import pytest
@@ -64,6 +66,40 @@ def test_process_status_is_idle(
 
 
 # ---- thread_runner_process_main Tests ----
+
+
+def test_worker_finishes_its_iteration_before_it_acts_on_sigterm(
+    app: MockPynenc,
+) -> None:
+    """The signal may arrive during a database write, which has to end first."""
+    order: list[str] = []
+    handlers: list[Any] = []
+
+    with (
+        patch("pynenc.runner.multi_thread_runner.ThreadRunner") as mock_runner,
+        patch("signal.signal", side_effect=lambda _, handler: handlers.append(handler)),
+    ):
+        runner = mock_runner.return_value
+        runner.threads = {}
+
+        def iteration() -> None:
+            order.append("write starts")
+            handlers[0](signal.SIGTERM, None)
+            order.append("write ends")
+
+        runner.runner_loop_iteration.side_effect = iteration
+        runner._on_stop.side_effect = lambda: order.append("stopped")
+        mock_runner.__name__ = "ThreadRunner"
+        thread_runner_process_main(
+            app=app,
+            parent_ctx_json=RunnerContext("SomeClass", "some-id").to_json(),
+            child_runner_id="worker-1",
+            runner_cache={},
+            shared_status={},
+        )
+
+    assert order == ["write starts", "write ends", "stopped"]
+    runner._log_shutdown.assert_called_once_with(signal.SIGTERM)
 
 
 def test_thread_runner_process_main_updates_status(app: MockPynenc) -> None:
